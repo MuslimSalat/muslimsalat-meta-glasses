@@ -21,6 +21,15 @@ from gen import BOARDS  # noqa: E402
 
 
 def chrome(profile, *args, done):
+    for attempt in range(3):
+        try:
+            return chrome_once(profile, *args, done=done)
+        except SystemExit:
+            if attempt == 2:
+                raise
+
+
+def chrome_once(profile, *args, done):
     """Runs headless Chrome until done(stdout_text) is true. This Chrome often stays alive after its work, so it is then stopped."""
     cmd = [CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--use-mock-keychain",
            "--disable-background-networking", "--disable-component-update", "--disable-sync", "--hide-scrollbars",
@@ -28,7 +37,7 @@ def chrome(profile, *args, done):
     with tempfile.TemporaryFile("w+") as log:
         proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.DEVNULL)
         try:
-            deadline = time.time() + 60
+            deadline = time.time() + 40
             while time.time() < deadline:
                 log.seek(0)
                 text = log.read()
