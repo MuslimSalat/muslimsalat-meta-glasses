@@ -265,3 +265,16 @@ class LensCardTest {
         assertEquals("I have no prayer times yet. Open MuslimSalat on your phone once.", SpokenLines.nextPrayer(context("2026-12-06 12:55", today = null)))
     }
 }
+
+class AdhanRecordingTest {
+    @Test fun fajrUsesItsOwnRecordingAndEveryOtherPrayerTheStandardOne() {
+        val fire = at("2026-12-06 06:05")
+        assertEquals("adhan-fajr-short", AdhanRecording.name(prayer(GlassesPrayer.Fajr, fire = fire), GlassesSound.AdhanOpening))
+        assertEquals("adhan-fajr", AdhanRecording.name(prayer(GlassesPrayer.Fajr, fire = fire), GlassesSound.FullAdhan))
+        for (p in listOf(GlassesPrayer.Dhuhr, GlassesPrayer.Asr, GlassesPrayer.Maghrib, GlassesPrayer.Isha)) {
+            assertEquals("adhan-short", AdhanRecording.name(prayer(p, fire = fire), GlassesSound.AdhanOpening))
+            assertEquals("adhan", AdhanRecording.name(prayer(p, fire = fire), GlassesSound.FullAdhan))
+        }
+        assertNull(AdhanRecording.name(prayer(GlassesPrayer.Fajr, fire = fire), GlassesSound.Chime(null)))
+    }
+}

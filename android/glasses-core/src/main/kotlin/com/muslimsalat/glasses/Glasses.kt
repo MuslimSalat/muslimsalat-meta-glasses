@@ -135,6 +135,20 @@ sealed interface GlassesSound {
     data class Chime(val line: String?) : GlassesSound
 }
 
+/** Which recording an adhan sound plays. Fajr has its own recording (apps/SPEC.md section 3); every other prayer keeps the standard one. */
+object AdhanRecording {
+    /** The file stem: the full recording, or its 18 second opening cut from the same file. Null when no adhan plays. */
+    fun name(alert: GlassesAlert, sound: GlassesSound): String? {
+        val kind = alert.kind as? GlassesAlert.Kind.Prayer ?: return null
+        val stem = if (kind.prayer == GlassesPrayer.Fajr) "adhan-fajr" else "adhan"
+        return when (sound) {
+            GlassesSound.AdhanOpening -> "$stem-short"
+            GlassesSound.FullAdhan -> stem
+            is GlassesSound.Chime -> null
+        }
+    }
+}
+
 object GlassesPlanner {
     /** An alert later than this (the phone was off or asleep) plays nothing in the glasses. */
     const val LATE_LIMIT_SECONDS = 5 * 60L

@@ -41,6 +41,20 @@ public enum GlassesSound: Equatable, Sendable {
     case chime(line: String?)
 }
 
+/// Which recording an adhan sound plays. Fajr has its own recording (apps/SPEC.md section 3); every other prayer keeps the standard one.
+public enum AdhanRecording {
+    /// The file stem: the full recording, or its 18 second opening cut from the same file.
+    public static func name(for alert: GlassesAlert, sound: GlassesSound) -> String? {
+        guard case .prayer(let prayer) = alert.kind else { return nil }
+        let stem = prayer == .fajr ? "adhan-fajr" : "adhan"
+        switch sound {
+        case .adhanOpening: return stem + "-short"
+        case .fullAdhan: return stem
+        case .chime: return nil
+        }
+    }
+}
+
 public enum GlassesPlanner {
     /// An alert later than this (the phone was off or asleep) plays nothing in the glasses.
     public static let lateLimit: TimeInterval = 5 * 60

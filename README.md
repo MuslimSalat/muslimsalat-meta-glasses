@@ -8,6 +8,10 @@ There is no store app for glasses: this is a **module** that the iPhone and Andr
 
 Design approved on 6 December 2026 (below). Building: shared rules and lens-card model in Swift (`ios/`), the same in Kotlin (`android/`), and the optional glance web page (`webpage/`). Not built yet: the adapters to Meta's Wearables Device Access Toolkit, which need the SDK fetched and, to run on real glasses, a verified Meta developer account (the user's).
 
+### Fajr adhan (added 6 December 2026)
+
+The user supplied a Fajr adhan (`apps/shared/audio/adhan-fajr.mp3`; see `apps/SPEC.md` section 3). Wherever the glasses play an adhan, Fajr uses that recording and every other prayer keeps the standard one. In the code this is `AdhanRecording.name(for:sound:)` (Swift) and `AdhanRecording.name(alert, sound)` (Kotlin): `adhan-fajr` / `adhan-fajr-short` for Fajr, `adhan` / `adhan-short` otherwise, nothing for chimes. The 18 second opening for the glasses is to be cut from the same Fajr file when the sound assets are built; the iOS notification clip in the shared folder is not used for glasses. Only the files are shared; nothing about their source goes in app screens. The Swift test for this passes (32 tests in all); the Kotlin one is written but not yet run (see Status).
+
 ## Layout
 
 - `design/` canvas sources (`python3 -B design/render.py docs/design` rebuilds the boards and the PNGs); `docs/design/` the approved boards.

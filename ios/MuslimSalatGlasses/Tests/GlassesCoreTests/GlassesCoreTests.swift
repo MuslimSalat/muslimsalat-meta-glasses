@@ -286,3 +286,16 @@ final class LensCardTests: XCTestCase {
                        "I have no prayer times yet. Open MuslimSalat on your phone once.")
     }
 }
+
+final class AdhanRecordingTests: XCTestCase {
+    func testFajrUsesItsOwnRecordingAndEveryOtherPrayerTheStandardOne() {
+        let fire = at("2026-12-06 06:05")
+        XCTAssertEqual(AdhanRecording.name(for: prayerAlert(.fajr, fire: fire), sound: .adhanOpening), "adhan-fajr-short")
+        XCTAssertEqual(AdhanRecording.name(for: prayerAlert(.fajr, fire: fire), sound: .fullAdhan), "adhan-fajr")
+        for p in [GlassesPrayer.dhuhr, .asr, .maghrib, .isha] {
+            XCTAssertEqual(AdhanRecording.name(for: prayerAlert(p, fire: fire), sound: .adhanOpening), "adhan-short")
+            XCTAssertEqual(AdhanRecording.name(for: prayerAlert(p, fire: fire), sound: .fullAdhan), "adhan")
+        }
+        XCTAssertNil(AdhanRecording.name(for: prayerAlert(.fajr, fire: fire), sound: .chime(line: nil)))
+    }
+}
