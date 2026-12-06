@@ -1,3 +1,4 @@
+@_exported import GlassesCore
 import MWDATCore
 
 /// One place for the toolkit set-up the host app does at launch.

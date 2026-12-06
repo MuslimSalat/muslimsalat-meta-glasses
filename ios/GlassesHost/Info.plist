@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleDisplayName</key><string>MuslimSalat Glasses Host</string>
+	<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleName</key><string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>1.0</string>
+	<key>CFBundleVersion</key><string>1</string>
+	<key>UILaunchScreen</key><dict/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key><string>Editor</string>
+			<key>CFBundleURLName</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key><array><string>muslimsalatglasses</string></array>
+		</dict>
+	</array>
+	<!-- Meta toolkit settings. "0" keeps it in Developer Mode (testers). Real values come from the Wearables Developer Center
+	     and belong to the account owner; they are not stored here. -->
+	<key>MWDAT</key>
+	<dict>
+		<key>AppLinkURLScheme</key><string>muslimsalatglasses://</string>
+		<key>MetaAppID</key><string>0</string>
+		<key>ClientToken</key><string>0</string>
+		<key>TeamID</key><string>$(DEVELOPMENT_TEAM)</string>
+	</dict>
+	<key>UIBackgroundModes</key>
+	<array><string>processing</string><string>bluetooth-central</string><string>bluetooth-peripheral</string></array>
+	<key>NSBluetoothAlwaysUsageDescription</key><string>Needed to connect to Meta AI Glasses</string>
+</dict>
+</plist>

@@ -89,6 +89,12 @@ public final class GlassesDisplayController {
         status = .connecting
         do {
             let selector = AutoDeviceSelector(wearables: wearables, filter: { $0.supportsDisplay() })
+            // The selector fills in from the device stream; wait for it to pick a glasses before creating the session.
+            let picked = Task<Bool, Never> {
+                for await id in selector.activeDeviceStream() where id != nil { return true }
+                return false
+            }
+            guard await Self.within(connectTimeout, picked) else { throw DeviceSessionError.noEligibleDevice }
             let session = try wearables.createSession(deviceSelector: selector)
             self.session = session
             errorTask = Task { [weak self] in

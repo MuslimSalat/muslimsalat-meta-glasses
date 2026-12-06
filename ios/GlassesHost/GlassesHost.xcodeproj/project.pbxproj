@@ -1,0 +1,515 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2F45AE5A66422B37CB59178F /* GlassesHostTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A650A5F1334A729FE2417FC1 /* GlassesHostTests.swift */; };
+		5AC88EE51D02D7F565400D40 /* GlassesDAT in Frameworks */ = {isa = PBXBuildFile; productRef = CD0AEC5AFD2136E5F7922AEF /* GlassesDAT */; };
+		8616312F186143C67A7D3818 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 352949D4DE2A98584247DEDD /* Foundation.framework */; };
+		979C2E20D440A144603BEFA7 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 352949D4DE2A98584247DEDD /* Foundation.framework */; };
+		AFB8E55824072AE092C9DFA1 /* GlassesCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5A1C14FBC8B796B5DEFC6B0B /* GlassesCore */; };
+		CA90114B58286BECB5E05E8E /* MWDATMockDevice in Frameworks */ = {isa = PBXBuildFile; productRef = 6F7661866671701CB865DDB2 /* MWDATMockDevice */; };
+		E468FCE89679F6A90F0658BF /* MWDATCore in Frameworks */ = {isa = PBXBuildFile; productRef = F2A687FDC5328002D4312383 /* MWDATCore */; };
+		F2C94CF4FB42F3EC79E305B3 /* GlassesHostApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA888A487A28B88956572D55 /* GlassesHostApp.swift */; };
+		F33621DA4F39C7AEB2FB8D47 /* MWDATDisplay in Frameworks */ = {isa = PBXBuildFile; productRef = 31B97113BEBC985B1F5988C6 /* MWDATDisplay */; };
+		FEB1AD90DB7B1D7A47DCD88D /* GlassesDAT in Frameworks */ = {isa = PBXBuildFile; productRef = 93B643F23ADD033D60F9AB1F /* GlassesDAT */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4979699275733852727646E6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44486899FDC9D7C85EBE8BB4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 346FD5C085CD2DBE1B8D8B29;
+			remoteInfo = GlassesHost;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1C8EBB7A8CD87B63432E9F4D /* GlassesHost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlassesHost.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		352949D4DE2A98584247DEDD /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		80CC367F8C5EB6AFACB8A85D /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A650A5F1334A729FE2417FC1 /* GlassesHostTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GlassesHostTests.swift; path = Tests/GlassesHostTests.swift; sourceTree = "<group>"; };
+		B6785D639E239827A438118E /* GlassesHostTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GlassesHostTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA888A487A28B88956572D55 /* GlassesHostApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GlassesHostApp.swift; path = Sources/GlassesHostApp.swift; sourceTree = "<group>"; };
+		DEFCB92BA9DBBD03FBD94EF8 /* GlassesHost.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = GlassesHost.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		74E0EA92BA32DF86427920F6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8616312F186143C67A7D3818 /* Foundation.framework in Frameworks */,
+				FEB1AD90DB7B1D7A47DCD88D /* GlassesDAT in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB715B9974B391D31B7B3208 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				979C2E20D440A144603BEFA7 /* Foundation.framework in Frameworks */,
+				5AC88EE51D02D7F565400D40 /* GlassesDAT in Frameworks */,
+				AFB8E55824072AE092C9DFA1 /* GlassesCore in Frameworks */,
+				E468FCE89679F6A90F0658BF /* MWDATCore in Frameworks */,
+				F33621DA4F39C7AEB2FB8D47 /* MWDATDisplay in Frameworks */,
+				CA90114B58286BECB5E05E8E /* MWDATMockDevice in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8DFD89855CE9E4FA971E516C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				AE9FD1D4076EFB78E8F1ECE4 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		8F119A639606E1BBE8E68FDB = {
+			isa = PBXGroup;
+			children = (
+				DD7BCCE337C42C731D0B7735 /* Products */,
+				8DFD89855CE9E4FA971E516C /* Frameworks */,
+				FB28A9D90FAE2DCAC4BFA105 /* GlassesHost */,
+			);
+			sourceTree = "<group>";
+		};
+		AE9FD1D4076EFB78E8F1ECE4 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				352949D4DE2A98584247DEDD /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		DD7BCCE337C42C731D0B7735 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1C8EBB7A8CD87B63432E9F4D /* GlassesHost.app */,
+				B6785D639E239827A438118E /* GlassesHostTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FB28A9D90FAE2DCAC4BFA105 /* GlassesHost */ = {
+			isa = PBXGroup;
+			children = (
+				DA888A487A28B88956572D55 /* GlassesHostApp.swift */,
+				A650A5F1334A729FE2417FC1 /* GlassesHostTests.swift */,
+				80CC367F8C5EB6AFACB8A85D /* Info.plist */,
+				DEFCB92BA9DBBD03FBD94EF8 /* GlassesHost.entitlements */,
+			);
+			name = GlassesHost;
+			path = .;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		346FD5C085CD2DBE1B8D8B29 /* GlassesHost */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 33BB6784423EA2D5F0A0EDF2 /* Build configuration list for PBXNativeTarget "GlassesHost" */;
+			buildPhases = (
+				4BC69AE723835C3CD2C85CAA /* Sources */,
+				74E0EA92BA32DF86427920F6 /* Frameworks */,
+				0061B98EB34AE883AC574805 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GlassesHost;
+			packageProductDependencies = (
+				93B643F23ADD033D60F9AB1F /* GlassesDAT */,
+			);
+			productName = GlassesHost;
+			productReference = 1C8EBB7A8CD87B63432E9F4D /* GlassesHost.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BAD7EA8F1260ACF15B986F78 /* GlassesHostTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7BA8241C13E0C518ED4A685D /* Build configuration list for PBXNativeTarget "GlassesHostTests" */;
+			buildPhases = (
+				EC84F4D2819E6C4F8D95DC88 /* Sources */,
+				FB715B9974B391D31B7B3208 /* Frameworks */,
+				B570CB3A6364ED6AF7ED9ECD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0D7273339053AC5DBA87B7E7 /* PBXTargetDependency */,
+			);
+			name = GlassesHostTests;
+			packageProductDependencies = (
+				CD0AEC5AFD2136E5F7922AEF /* GlassesDAT */,
+				5A1C14FBC8B796B5DEFC6B0B /* GlassesCore */,
+				F2A687FDC5328002D4312383 /* MWDATCore */,
+				31B97113BEBC985B1F5988C6 /* MWDATDisplay */,
+				6F7661866671701CB865DDB2 /* MWDATMockDevice */,
+			);
+			productName = GlassesHostTests;
+			productReference = B6785D639E239827A438118E /* GlassesHostTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		44486899FDC9D7C85EBE8BB4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1300;
+				LastUpgradeCheck = 2600;
+			};
+			buildConfigurationList = 1E899B66D7FA63A5215145B0 /* Build configuration list for PBXProject "GlassesHost" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 8F119A639606E1BBE8E68FDB;
+			packageReferences = (
+				7CC09501607A581D9FFD6B70 /* XCLocalSwiftPackageReference "MuslimSalatGlassesDAT" */,
+				71FC3C4877B89893D9D8F615 /* XCLocalSwiftPackageReference "MuslimSalatGlasses" */,
+				0F0B033B2EDEDD1991B82077 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */,
+			);
+			productRefGroup = DD7BCCE337C42C731D0B7735 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				346FD5C085CD2DBE1B8D8B29 /* GlassesHost */,
+				BAD7EA8F1260ACF15B986F78 /* GlassesHostTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0061B98EB34AE883AC574805 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B570CB3A6364ED6AF7ED9ECD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4BC69AE723835C3CD2C85CAA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2C94CF4FB42F3EC79E305B3 /* GlassesHostApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EC84F4D2819E6C4F8D95DC88 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2F45AE5A66422B37CB59178F /* GlassesHostTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0D7273339053AC5DBA87B7E7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = GlassesHost;
+			target = 346FD5C085CD2DBE1B8D8B29 /* GlassesHost */;
+			targetProxy = 4979699275733852727646E6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		15640077CBB59DFC63184CF5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = GlassesHost.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.muslimsalat.glasseshost;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		2B3795094F901D17B0811B85 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3133D4A060535D5D33030C14 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.muslimsalat.glasseshosttests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GlassesHost.app/GlassesHost";
+			};
+			name = Debug;
+		};
+		7606E852B33527F730C3BB37 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.muslimsalat.glasseshosttests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GlassesHost.app/GlassesHost";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B850F73D6E78D4432D7137F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = GlassesHost.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.2;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.muslimsalat.glasseshost;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		EB5922E01FC6FD22D1AF5B88 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1E899B66D7FA63A5215145B0 /* Build configuration list for PBXProject "GlassesHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EB5922E01FC6FD22D1AF5B88 /* Debug */,
+				2B3795094F901D17B0811B85 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		33BB6784423EA2D5F0A0EDF2 /* Build configuration list for PBXNativeTarget "GlassesHost" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B850F73D6E78D4432D7137F2 /* Release */,
+				15640077CBB59DFC63184CF5 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7BA8241C13E0C518ED4A685D /* Build configuration list for PBXNativeTarget "GlassesHostTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7606E852B33527F730C3BB37 /* Release */,
+				3133D4A060535D5D33030C14 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0F0B033B2EDEDD1991B82077 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/meta/meta-wearables-dat-ios";
+			requirement = {
+				kind = exactVersion;
+				version = 1.1.0;
+			};
+		};
+		71FC3C4877B89893D9D8F615 /* XCLocalSwiftPackageReference "MuslimSalatGlasses" */ = {
+			isa = XCLocalSwiftPackageReference; relativePath = ../MuslimSalatGlasses;
+		};
+		7CC09501607A581D9FFD6B70 /* XCLocalSwiftPackageReference "MuslimSalatGlassesDAT" */ = {
+			isa = XCLocalSwiftPackageReference; relativePath = ../MuslimSalatGlassesDAT;
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		31B97113BEBC985B1F5988C6 /* MWDATDisplay */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0F0B033B2EDEDD1991B82077 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATDisplay;
+		};
+		5A1C14FBC8B796B5DEFC6B0B /* GlassesCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 71FC3C4877B89893D9D8F615 /* XCLocalSwiftPackageReference "MuslimSalatGlasses" */;
+			productName = GlassesCore;
+		};
+		6F7661866671701CB865DDB2 /* MWDATMockDevice */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0F0B033B2EDEDD1991B82077 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATMockDevice;
+		};
+		93B643F23ADD033D60F9AB1F /* GlassesDAT */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7CC09501607A581D9FFD6B70 /* XCLocalSwiftPackageReference "MuslimSalatGlassesDAT" */;
+			productName = GlassesDAT;
+		};
+		CD0AEC5AFD2136E5F7922AEF /* GlassesDAT */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7CC09501607A581D9FFD6B70 /* XCLocalSwiftPackageReference "MuslimSalatGlassesDAT" */;
+			productName = GlassesDAT;
+		};
+		F2A687FDC5328002D4312383 /* MWDATCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0F0B033B2EDEDD1991B82077 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 44486899FDC9D7C85EBE8BB4 /* Project object */;
+}
