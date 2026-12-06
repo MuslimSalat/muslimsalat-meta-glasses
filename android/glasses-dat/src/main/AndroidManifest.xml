@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The host app (Beta build) adds the toolkit's meta-data: com.meta.wearable.mwdat.APPLICATION_ID and CLIENT_TOKEN.
+         In Developer Mode both are "0". Real values come from the Wearables Developer Center and belong to the account owner. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>

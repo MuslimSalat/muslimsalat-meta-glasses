@@ -6,17 +6,22 @@ There is no store app for glasses: this is a **module** that the iPhone and Andr
 
 ## Status
 
-Design approved on 6 December 2026 (below). Building: shared rules and lens-card model in Swift (`ios/`), the same in Kotlin (`android/`), and the optional glance web page (`webpage/`). Not built yet: the adapters to Meta's Wearables Device Access Toolkit, which need the SDK fetched and, to run on real glasses, a verified Meta developer account (the user's).
+Design approved on 6 December 2026 (below). Built and tested here, all local, nothing pushed:
 
-### Fajr adhan (added 6 December 2026)
+- Shared rules and lens-card model: Swift (`ios/MuslimSalatGlasses`, 32 tests pass) and Kotlin (`android/glasses-core`, 32 tests pass).
+- Glance web page for Meta Ray-Ban Display (`webpage/`, 11 tests pass; checked against the live API).
+- Meta adapters, against Meta's Wearables Device Access Toolkit 1.1.0 (Display and Voice Invocations): iOS `ios/MuslimSalatGlassesDAT` (compiles; 4 renderer tests pass on the iOS Simulator, 3 Mock Device Kit tests skip because the toolkit needs a host app with its settings in `Info.plist`) and Android `android/glasses-dat` (compiles against the real SDK; 2 unit tests pass).
+- Fajr adhan and its 18 s opening in `sounds/`.
 
-The user supplied a Fajr adhan (`apps/shared/audio/adhan-fajr.mp3`; see `apps/SPEC.md` section 3). Wherever the glasses play an adhan, Fajr uses that recording and every other prayer keeps the standard one. In the code this is `AdhanRecording.name(for:sound:)` (Swift) and `AdhanRecording.name(alert, sound)` (Kotlin): `adhan-fajr` / `adhan-fajr-short` for Fajr, `adhan` / `adhan-short` otherwise, nothing for chimes. The 18 second opening for the glasses is to be cut from the same Fajr file when the sound assets are built; the iOS notification clip in the shared folder is not used for glasses. Only the files are shared; nothing about their source goes in app screens. The files are in `sounds/`: `adhan-fajr.mp3` (the full 4 min 2 s recording, identical to the shared copy) and `adhan-fajr-short.mp3` (its first 17.8 s, mono, 1 s fade-out). Provenance (kept in repositories only): `apps/shared/audio/README.md`. The standard adhan files for the other prayers are not added here yet. The Swift test for this passes (32 tests in all); the Kotlin one is written but not yet run (see Status).
+Not done, and why: nothing has run on real glasses; the Mock Device Kit tests need a small host app (iOS) or instrumented tests (Android); the settings screens and the hookup inside the iPhone and Android apps belong to those apps' sessions, with the user's OK. The toolkit has no sound-playback call, so the adhan goes out as ordinary Bluetooth audio from the phone apps. Real use needs the user's Meta developer account (verified), an integration for `com.muslimsalat.app` and its app id and client token; without them the toolkit stays in Developer Mode, which is for testers.
 
 ## Layout
 
 - `design/` canvas sources (`python3 -B design/render.py docs/design` rebuilds the boards and the PNGs); `docs/design/` the approved boards.
 - `ios/MuslimSalatGlasses/` Swift package: `GlassesCore` (no dependencies) and its tests (`swift test`).
-- `android/` Kotlin library and tests.
+- `android/` `glasses-core` (Kotlin rules and tests) and `glasses-dat` (Meta adapter). Build with `./gradlew :glasses-core:test :glasses-dat:testDebugUnitTest`; the adapter needs the Android SDK path in `local.properties` and `android.useAndroidX=true`.
+- `ios/MuslimSalatGlassesDAT/` Swift package with the Meta adapter (`GlassesDAT`); test on the simulator with `xcodebuild test -scheme MuslimSalatGlassesDAT -destination 'platform=iOS Simulator,name=<an iPhone>'`.
+- `sounds/` the Fajr adhan recordings.
 - `webpage/` the glance page for Meta Ray-Ban Display and its tests (`node --test`).
 
 ## Approved design
