@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mrbd-web-app-capable" content="yes">
+<title>MuslimSalat</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Additive display: black is see-through, so the page is black with light text and gold accents. */
+  html, body { margin: 0; background: #000; color: #fff; font-family: Inter, system-ui, sans-serif; }
+  main { box-sizing: border-box; min-height: 100vh; padding: 5vmin; display: flex; flex-direction: column; justify-content: center; gap: 1.2vmin; }
+  .eyebrow { color: #E8B83A; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: max(4vmin, 14px); }
+  .big { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26vmin; line-height: 1; }
+  .sub { font-size: max(5vmin, 16px); }
+  .note { color: #C9CFDA; font-size: max(3.6vmin, 13px); }
+  .row { display: flex; justify-content: space-between; font-size: max(5vmin, 16px); padding: .8vmin 1vmin; }
+  .row.past { color: #8A93A3; } .row.next { color: #E8B83A; font-weight: 700; }
+  .row small { font-size: .7em; opacity: .8; margin-left: .5em; }
+  nav { display: flex; gap: 2vmin; margin-top: 2vmin; }
+  button { font: 600 max(4.4vmin, 15px) Inter, sans-serif; color: #E8B83A; background: none; border: 2px solid #E8B83A; border-radius: 999px; padding: 1.6vmin 4vmin; min-height: 44px; }
+  button:focus { background: #E8B83A; color: #000; outline: none; }
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
