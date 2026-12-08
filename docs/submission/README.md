@@ -86,6 +86,13 @@ Meta's setup page: from 9 December 2026 the developer account must be verified *
 3. **Owner:** choose the testers (their Meta account emails) and add them to the Beta channel.
 4. A testers' build made in `release-channel` mode. Android's registered signature only matches a build installed from Play.
 
+## Public release: not possible yet (checked 8 December 2026)
+
+- Meta's [FAQ](https://developers.meta.com/wearables/faq/): developers will "soon be able to submit" toolkit and web app experiences; no date.
+- The portal offers only the private Beta channel; version 1.0.0's menu has View and Edit, no submit.
+- Display and Voice invocation are listed as experimental, for testing only.
+- Open today: `webpage/` hosted on muslimsalat.com could be added by link on a Meta Ray-Ban Display whose owner has Developer Mode on (FAQ, "How can I share my web app?"). Not hosted; needs the owner's OK.
+
 ## Not verified
 
 Nothing has run on real glasses: the lens card, the voice launch, sound with the phone locked, the temple tap and "Hey Meta, stop".
