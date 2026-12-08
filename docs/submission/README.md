@@ -91,7 +91,7 @@ Meta's setup page: from 9 December 2026 the developer account must be verified *
 - Meta's [FAQ](https://developers.meta.com/wearables/faq/): developers will "soon be able to submit" toolkit and web app experiences; no date.
 - The portal offers only the private Beta channel; version 1.0.0's menu has View and Edit, no submit.
 - Display and Voice invocation are listed as experimental, for testing only.
-- Open today: `webpage/` hosted on muslimsalat.com could be added by link on a Meta Ray-Ban Display whose owner has Developer Mode on (FAQ, "How can I share my web app?"). Not hosted; needs the owner's OK.
+- Open today: `webpage/` hosted on muslimsalat.com could be added by link on a Meta Ray-Ban Display whose owner has Developer Mode on (FAQ, "How can I share my web app?"). **Live since 8 December 2026** at https://muslimsalat.com/glasses/ (owner's OK; v5 commit f1ed13b). The five live files match `webpage/`. Checked in a browser with a saved London place; the location prompt itself and real glasses are untried. A change to `webpage/` reaches the site only when it is copied into v5 and deployed.
 
 ## Not verified
 

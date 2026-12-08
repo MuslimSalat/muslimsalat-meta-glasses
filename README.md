@@ -2,14 +2,14 @@
 
 Ray-Ban Meta, Oakley Meta and Meta Ray-Ban Display. Follows `../SPEC.md` (section 10).
 
-There is no store app for glasses: this is a **module** that the iPhone and Android apps include. This folder holds the module, its tests and its design. On 8 December 2026 the user approved putting it into testers' builds of both phone apps ("Yes, do it"); store builds do not contain it. How to build them: `docs/submission/README.md`. Nothing here has been pushed anywhere.
+There is no store app for glasses: this is a **module** that the iPhone and Android apps include. This folder holds the module, its tests and its design. On 8 December 2026 the user approved putting it into testers' builds of both phone apps ("Yes, do it"); store builds do not contain it. How to build them: `docs/submission/README.md`. This repository has not been pushed anywhere.
 
 ## Status
 
 Design approved on 6 December 2026 (below). Built and tested here, all local, nothing pushed:
 
 - Shared rules and lens-card model: Swift (`ios/MuslimSalatGlasses`, 32 tests pass) and Kotlin (`android/glasses-core`, 32 tests pass).
-- Glance web page for Meta Ray-Ban Display (`webpage/`, 11 tests pass; checked against the live API).
+- Glance web page for Meta Ray-Ban Display (`webpage/`, 11 tests pass), live at https://muslimsalat.com/glasses/ since 8 December 2026.
 - Meta adapters, against Meta's Wearables Device Access Toolkit 1.1.0 (Display and Voice Invocations): iOS `ios/MuslimSalatGlassesDAT` (4 renderer tests pass on the iOS Simulator) plus the bare host app `ios/GlassesHost`, which gives the toolkit its settings and runs 2 Mock Device Kit tests that pass: a card reaches a simulated Meta Ray-Ban Display and closes, and a simulated "Hey Meta, start" opens the app and Android `android/glasses-dat` (compiles against the real SDK; 2 unit tests pass).
 - Fajr adhan and its 18 s opening in `sounds/`.
 
