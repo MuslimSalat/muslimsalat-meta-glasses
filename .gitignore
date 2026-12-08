@@ -6,3 +6,4 @@ node_modules/
 .gradle/
 build/
 local.properties
+meta-app.local.properties
