@@ -63,7 +63,7 @@ function sameDay(day, now, zone) {
 
 function render() {
   const c = context();
-  if (!c) { app.innerHTML = `<div class="eyebrow">MuslimSalat</div><div class="big" style="font-size:12vmin">No times yet</div><div class="sub">Allow location, or open MuslimSalat on your phone once to choose a place.</div>`; return; }
+  if (!c) { app.innerHTML = `<div class="eyebrow">MuslimSalat</div><div class="big" style="font-size:12vmin">No times yet</div><div class="sub">Allow location for this page, then open it again.</div>`; return; }
   if (view === "today") {
     const card = todayCard(c);
     app.innerHTML = `<div class="eyebrow">${esc(card.eyebrow)}</div>` +
