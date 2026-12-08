@@ -77,6 +77,8 @@ Meta's setup page: from 9 December 2026 the developer account must be verified *
 2. **Owner:** add a test account at Team > Members > Team accounts > Add account (0 of 10 on 8 December). It asks for the Meta account's email and gives a link. Meta says to use an account set up for testing, not a personal one.
 3. **Owner:** in the Meta AI app, Settings > App Info, tap the version number five times, switch on Developer Mode. Then MuslimSalat > Settings > Glasses.
 
+**8 December:** the owner has no Meta glasses. The first test account address offered was refused by the portal ("Check that it belongs to a Meta account"). Without glasses, only Meta's Mock Device Kit can be used; steps 2 and 3 wait until there is hardware, or an invited tester who has it (below).
+
 ## Still needed for invited testers (release channel, later)
 
 1. **iPhone link:** `muslimsalat.com/.well-known/apple-app-site-association` is not hosted (the site answers with a web page). It must list `H4VP9ZS9FY.com.muslimsalat.app` for `/wearables`, served as JSON without redirects.
