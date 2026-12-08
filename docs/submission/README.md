@@ -66,15 +66,23 @@ It writes `dist/MuslimSalat-glasses-testers-<code>.aab` (not in git), under the 
 
 - **iPhone:** build 6 (version 1.0.0) uploaded to App Store Connect; upload succeeded and Apple was processing it. TestFlight not looked at afterwards (Chrome was not signed in to App Store Connect). Do not attach build 6 to the App Store version. Xcode warned that Meta's two frameworks have no debug symbols; the upload went through.
 - **Android:** version code 5 (`1.0.1-glasses`) published to Play internal testing at 15:23, release name "5 glasses testers - do not promote". Play's warnings: no testers specified, 9,897 devices fewer than the last internal release (Android 10 and arm64 only), no deobfuscation file, no native symbols.
-- Play internal testing has **no tester list selected** for this app, so nobody can install it until the owner picks one.
+- Checked later the same day: TestFlight shows build 6 in group "Team", installed on the owner's iPhone, no crashes reported.
+- Play internal testing: the "Global Quran internal testers" list (the owner only) is now selected; the track is active. Sign-up link: https://play.google.com/apps/internaltest/4700145744774440772
 
-## Still needed before an invited tester can use it
+## Still needed before Developer Mode works on glasses
 
-1. **Owner:** verify the developer account (portal banner: required from 9 December for developer mode and for release channels).
-2. **iPhone link** (release-channel mode only): `muslimsalat.com/.well-known/apple-app-site-association` is not hosted (the site answers with a web page). It must list `H4VP9ZS9FY.com.muslimsalat.app` for `/wearables`, served as JSON without redirects.
-3. **Distribution:** both testers' builds are uploaded. **Owner:** select a tester list on Play internal testing. Android's registered signature only matches a build installed from Play.
-4. **Owner:** choose the testers (their Meta account emails) and add them to the Beta channel.
-5. Attach version 1.0.0 to the Beta channel (Meta was still building it on 8 December).
+Meta's setup page: from 9 December 2026 the developer account must be verified **and** a designated test account added before Developer Mode can be used in the Meta AI app.
+
+1. Verification: done (portal shows "Business verification: Verified").
+2. **Owner:** add a test account at Team > Members > Team accounts > Add account (0 of 10 on 8 December). It asks for the Meta account's email and gives a link. Meta says to use an account set up for testing, not a personal one.
+3. **Owner:** in the Meta AI app, Settings > App Info, tap the version number five times, switch on Developer Mode. Then MuslimSalat > Settings > Glasses.
+
+## Still needed for invited testers (release channel, later)
+
+1. **iPhone link:** `muslimsalat.com/.well-known/apple-app-site-association` is not hosted (the site answers with a web page). It must list `H4VP9ZS9FY.com.muslimsalat.app` for `/wearables`, served as JSON without redirects.
+2. Attach version 1.0.0 to the Beta channel (portal shows it "Ready", published to nothing).
+3. **Owner:** choose the testers (their Meta account emails) and add them to the Beta channel.
+4. A testers' build made in `release-channel` mode. Android's registered signature only matches a build installed from Play.
 
 ## Not verified
 
