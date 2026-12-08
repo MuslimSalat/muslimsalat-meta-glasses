@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added to the Android app's manifest only in a testers' build (-Pglasses). The Bluetooth permissions come from glasses-dat. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- String resources, not literals: a numeric literal is read back as a number and the toolkit refuses it. -->
+        <meta-data
+            android:name="com.meta.wearable.mwdat.APPLICATION_ID"
+            android:value="@string/mwdat_application_id" />
+        <meta-data
+            android:name="com.meta.wearable.mwdat.CLIENT_TOKEN"
+            android:value="@string/mwdat_client_token" />
+        <meta-data
+            android:name="com.meta.wearable.mwdat.ANALYTICS_OPT_OUT"
+            android:value="true" />
+
+        <activity
+            android:name="com.muslimsalat.app.ui.MainActivity"
+            android:exported="true">
+            <!-- Meta AI's way back into the app after "Connect". -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="muslimsalatglasses" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

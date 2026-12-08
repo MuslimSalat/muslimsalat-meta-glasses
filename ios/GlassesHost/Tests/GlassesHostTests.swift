@@ -70,6 +70,26 @@ final class MockDisplayTests: XCTestCase {
     // through Meta's HTTP test client (MWDATMockDeviceTestClient), not the Swift API. The button-to-action mapping is covered in the
     // package's LensRendererTests; the lens-to-phone tap path needs real glasses or that test client.
 
+    /// The object the phone app talks to: it sees the paired glasses, sends the next-prayer card and listens for the voice command.
+    func testCoordinatorFindsTheGlassesShowsTheCardAndListens() async throws {
+        let device = try XCTUnwrap(glasses)
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "glasses-tests"))
+        defaults.removePersistentDomain(forName: "glasses-tests")
+        let coordinator = GlassesCoordinator(defaults: defaults)
+        coordinator.context = { context() }
+        coordinator.start()
+        for _ in 0..<50 where coordinator.link != .connected || !coordinator.hasDisplay { try await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertEqual(coordinator.link, .connected)
+        XCTAssertTrue(coordinator.hasDisplay)
+        XCTAssertNotNil(coordinator.glassesName)
+        await coordinator.showNext()
+        XCTAssertTrue(coordinator.lastShown, coordinator.message ?? "no message")
+        for _ in 0..<50 where !device.services.voiceInvocation.hasConnectedApps { try await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertTrue(device.services.voiceInvocation.hasConnectedApps)
+        coordinator.voiceLaunch = false
+        coordinator.close()
+    }
+
     func testVoiceLaunchOpensTheHost() async throws {
         let device = try XCTUnwrap(glasses)
         let voice = GlassesVoiceLaunch()

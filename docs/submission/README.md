@@ -6,7 +6,7 @@ State on 8 December 2026, set up in the account owner's Wearables Developer Cent
 
 Not the Meta Quest (Horizon) Store. Glasses apps go through the **Wearables Developer Center** (`wearables.developer.meta.com`). There is no public store for glasses apps yet; the route is a private **Beta release channel** with invited testers.
 
-The glasses part is a module inside the MuslimSalat iPhone and Android apps. Store builds carry the glasses sound only; the Meta toolkit (lens card, voice launch) goes in the testers' build.
+The glasses part is a module inside the MuslimSalat iPhone and Android apps. The Meta toolkit (lens card, voice launch) goes in the testers' build only. The glasses sound for store builds is designed but not built.
 
 ## Done in the portal
 
@@ -27,14 +27,40 @@ The app ID and client token are in `meta-app.local.properties` at the repo root 
 
 **Android signature:** the SHA-256 of Play's *previous* app signing key (`58:47:0A:DA:…:F2:B2:C9`), base64url without padding. Play signs this app with hybrid keys, and Android 16 and older see that key as the signer. Meta has not said which key Android 17 devices need (meta-wearables-dat-android issue 243). A build installed any other way than from Play has a different signature.
 
-## Still needed before a tester can use it
+## Testers' builds
+
+The phone apps include the module only when asked to; their store builds are unchanged and contain nothing of Meta's. Both builds have two modes:
+
+- `developer`: the tester switches on Developer Mode in the Meta AI app. Needs nothing from Meta's portal or muslimsalat.com.
+- `release-channel`: the tester is invited to the Beta channel. Reads `meta-app.local.properties`.
+
+iPhone (writes `apps/ios/MuslimSalatGlasses.xcodeproj`, not committed):
+
+```bash
+python3 -I apps/meta-glasses/ios/testers.py developer
+```
+
+Android:
+
+```bash
+cd apps/android && ./gradlew -Pglasses=developer :app:assembleDebug
+```
+
+For TestFlight, after `testers.py`, run in `apps/ios` (add `--upload` only when the owner says so):
+
+```bash
+PROJECT=MuslimSalatGlasses.xcodeproj APP_ENTITLEMENTS=MuslimSalatGlasses.xcodeproj/glasses/App.entitlements tools/release.sh <build> <work folder>
+```
+
+The iPhone build uses Bluetooth LE only (Meta's current guide), so it declares no external accessory and needs no MFi number. A testers' build uploaded to App Store Connect or Play must never be sent for public release.
+
+## Still needed before an invited tester can use it
 
 1. **Owner:** verify the developer account (portal banner: required from 9 December for developer mode and for release channels).
-2. **iPhone link:** `muslimsalat.com/.well-known/apple-app-site-association` is not hosted (the site answers with a web page). It must list `H4VP9ZS9FY.com.muslimsalat.app` for `/wearables`, served as JSON without redirects. The iOS app also needs the Associated Domains entry `applinks:muslimsalat.com`.
-3. **Phone apps:** add this module to a testers' build of the iOS and Android apps, with:
-   - iOS `Info.plist` `MWDAT`: `AppLinkURLScheme` = the universal link, `MetaAppID`, `ClientToken`, `TeamID`; `bluetooth-central` background mode and the Bluetooth usage text. The toolkit uses ExternalAccessory, so App Store review would reject it: testers' build only.
-   - Android manifest meta-data `APPLICATION_ID` and `CLIENT_TOKEN`. Put the app ID in a **string resource** and reference it: a bare number is read as an integer and registration fails with "not authorized".
+2. **iPhone link** (release-channel mode only): `muslimsalat.com/.well-known/apple-app-site-association` is not hosted (the site answers with a web page). It must list `H4VP9ZS9FY.com.muslimsalat.app` for `/wearables`, served as JSON without redirects.
+3. **Distribution:** upload the testers' builds (TestFlight internal testing, Play internal testing). Android's registered signature only matches a build installed from Play.
 4. **Owner:** choose the testers (their Meta account emails) and add them to the Beta channel.
+5. Attach version 1.0.0 to the Beta channel (Meta was still building it on 8 December).
 
 ## Not verified
 

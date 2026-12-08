@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
@@ -86,7 +87,13 @@ class GlassesDisplayController(
     private suspend fun connect(): Display? {
         _status.value = Status.Connecting
         var created: DeviceSession? = null
-        Wearables.createSession(AutoDeviceSelector(filter = { it.isDisplayCapable() })).fold(
+        val selector = AutoDeviceSelector(filter = { it.isDisplayCapable() })
+        // The selector fills in from the device stream; wait for it to pick a pair before creating the session.
+        if (withTimeoutOrNull(connectTimeout) { selector.activeDeviceFlow().first { it != null } } == null) {
+            fail(DeviceSessionError.NO_ELIGIBLE_DEVICE)
+            return null
+        }
+        Wearables.createSession(selector).fold(
             onSuccess = { created = it },
             onFailure = { error, _ -> fail(error) },
         )
