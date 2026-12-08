@@ -54,23 +54,25 @@ PROJECT=MuslimSalatGlasses.xcodeproj APP_ENTITLEMENTS=MuslimSalatGlasses.xcodepr
 
 The iPhone build uses Bluetooth LE only (Meta's current guide), so it declares no external accessory and needs no MFi number. A testers' build uploaded to App Store Connect or Play must never be sent for public release.
 
-For Play, in `apps/android`, with a version code Play has not taken yet. Then move the bundle out of `app/build`, where the store build is expected:
+For Play, with a version code Play has not taken yet:
 
 ```bash
-./gradlew -Pglasses=developer -PglassesVersionCode=<code> :app:bundleRelease
+android/play-bundle.sh <code>
 ```
+
+It writes `dist/MuslimSalat-glasses-testers-<code>.aab` (not in git), under the 10 MB Claude can upload through Chrome: arm64 only, no R8 map (kept as `mapping-full.txt` in `apps/android/app/build/outputs/mapping/release/`), adhan and Fajr adhan re-encoded to 48 kbit/s mono. The store build keeps its own audio.
 
 ### Uploaded, 8 December 2026 (developer mode)
 
 - **iPhone:** build 6 (version 1.0.0) uploaded to App Store Connect; upload succeeded and Apple was processing it. TestFlight not looked at afterwards (Chrome was not signed in to App Store Connect). Do not attach build 6 to the App Store version. Xcode warned that Meta's two frameworks have no debug symbols; the upload went through.
-- **Android:** version code 5 (`1.0.1-glasses`) built and signed, **not yet on Play**: at 21 MB it is over what Claude can upload through Chrome. File: `dist/MuslimSalat-glasses-testers-5.aab` (not in git). It goes in Play Console, Internal testing, Create new release. Never promote it.
-- Play internal testing has **no tester list selected** for this app, so nobody can install from it until the owner picks one.
+- **Android:** version code 5 (`1.0.1-glasses`) published to Play internal testing at 15:23, release name "5 glasses testers - do not promote". Play's warnings: no testers specified, 9,897 devices fewer than the last internal release (Android 10 and arm64 only), no deobfuscation file, no native symbols.
+- Play internal testing has **no tester list selected** for this app, so nobody can install it until the owner picks one.
 
 ## Still needed before an invited tester can use it
 
 1. **Owner:** verify the developer account (portal banner: required from 9 December for developer mode and for release channels).
 2. **iPhone link** (release-channel mode only): `muslimsalat.com/.well-known/apple-app-site-association` is not hosted (the site answers with a web page). It must list `H4VP9ZS9FY.com.muslimsalat.app` for `/wearables`, served as JSON without redirects.
-3. **Distribution:** iPhone build 6 is uploaded. Android: drag the bundle into Play internal testing and select a tester list. Android's registered signature only matches a build installed from Play.
+3. **Distribution:** both testers' builds are uploaded. **Owner:** select a tester list on Play internal testing. Android's registered signature only matches a build installed from Play.
 4. **Owner:** choose the testers (their Meta account emails) and add them to the Beta channel.
 5. Attach version 1.0.0 to the Beta channel (Meta was still building it on 8 December).
 
