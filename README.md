@@ -1,85 +1,151 @@
 # MuslimSalat for Meta glasses
 
-Ray-Ban Meta, Oakley Meta and Meta Ray-Ban Display. Follows `../SPEC.md` (section 10).
+Prayer times on Ray-Ban Meta, Oakley Meta and Meta Ray-Ban Display glasses. This isn't a standalone app: it's a module that the MuslimSalat iPhone and Android apps include, so the phone keeps the times and the glasses show and play them.
 
-There is no store app for glasses: this is a **module** that the iPhone and Android apps include. This folder holds the module, its tests and its design. On 8 December 2026 the user approved putting it into testers' builds of both phone apps ("Yes, do it"); store builds do not contain it. How to build them: `docs/submission/README.md`. This repository has not been pushed anywhere.
+Part of [MuslimSalat](https://muslimsalat.com). Shared rules in Swift and Kotlin, Meta adapters for Meta's Wearables Device Access Toolkit, and a small web page for Meta Ray-Ban Display.
 
-## Status
+| | |
+|:-:|:-:|
+| <img src="docs/screens/glance-next-prayer.png" width="300" alt="Glance page: next prayer"> | <img src="docs/screens/glance-today.png" width="300" alt="Glance page: today's times"> |
+| Glance page: next prayer | Glance page: today's times |
 
-Design approved on 6 December 2026 (below). Built and tested here, all local, nothing pushed:
+| | |
+|:-:|:-:|
+| <img src="docs/design/Display.png" width="300" alt="Lens cards on Meta Ray-Ban Display"> | <img src="docs/design/Settings.png" width="300" alt="Glasses settings on the phone"> |
+| Lens cards (design) | Glasses settings on the phone (design) |
 
-- Shared rules and lens-card model: Swift (`ios/MuslimSalatGlasses`, 32 tests pass) and Kotlin (`android/glasses-core`, 32 tests pass).
-- Glance web page for Meta Ray-Ban Display (`webpage/`, 11 tests pass), live at https://muslimsalat.com/glasses/ since 8 December 2026.
-- Meta adapters, against Meta's Wearables Device Access Toolkit 1.1.0 (Display and Voice Invocations): iOS `ios/MuslimSalatGlassesDAT` (4 renderer tests pass on the iOS Simulator) plus the bare host app `ios/GlassesHost`, which gives the toolkit its settings and runs 2 Mock Device Kit tests that pass: a card reaches a simulated Meta Ray-Ban Display and closes, and a simulated "Hey Meta, start" opens the app and Android `android/glasses-dat` (compiles against the real SDK; 2 unit tests pass).
-- Fajr adhan and its 18 s opening in `sounds/`.
+The glance page shots are from the real page at the glasses' 600×600 size. The lens cards and phone screen are design boards; there are no captures from real glasses yet.
 
-Testers' builds (8 December 2026): a "Glasses" screen in Settings (connect, lens card, card at prayer time, "Hey Meta, start", show now) in both phone apps, driven by `GlassesCoordinator` in each adapter. The iPhone one passes 3 Mock Device Kit tests; both screens were checked on a simulator and an emulator, which have no Meta AI app, so connecting stops there.
+## Features
 
-Not done: nothing has run on real glasses; a tap on the lens reaching the phone is untested; the Android Mock Device Kit tests are not written; the glasses sound settings (part A of the design) are not built. The toolkit has no sound-playback call, so the adhan goes out as ordinary Bluetooth audio from the phone.
+- **Lens cards** on Meta Ray-Ban Display: next prayer with a countdown, today's times with the Qibla bearing, a card at prayer time with Stop and Dismiss, Jumu'ah on Fridays and Ramadan cards (Suhoor, Imsak, Iftar)
+- **"Hey Meta, start MuslimSalat"** opens the app and shows the next prayer
+- **Glasses screen** in the phone app's Settings: connect through the Meta AI app, card at prayer time, show now
+- **Glance web page** for Meta Ray-Ban Display, with the next prayer, a countdown and today's times
+- **Sound rules** for the glasses (adhan opening, chime, spoken prayer name), shared by both phone apps
 
-## Layout
+The Meta toolkit features are experimental, so they only go into testers' builds. Store builds of the phone apps contain nothing of Meta's. Nothing has run on real glasses yet: the adapters are tested with Meta's Mock Device Kit.
 
-- `design/` canvas sources (`python3 -B design/render.py docs/design` rebuilds the boards and the PNGs); `docs/design/` the approved boards.
-- `ios/MuslimSalatGlasses/` Swift package: `GlassesCore` (no dependencies) and its tests (`swift test`).
-- `android/` `glasses-core` (Kotlin rules and tests) and `glasses-dat` (Meta adapter). Build with `./gradlew :glasses-core:test :glasses-dat:testDebugUnitTest`; the adapter needs the Android SDK path in `local.properties` and `android.useAndroidX=true`.
-- `ios/MuslimSalatGlassesDAT/` Swift package with the Meta adapter (`GlassesDAT`); test on the simulator with `xcodebuild test -scheme MuslimSalatGlassesDAT -destination 'platform=iOS Simulator,name=<an iPhone>'`.
-- `ios/PhoneApp/`, `ios/testers.py` and `android/phone-app/`: the phone apps' side of the testers' builds.
-- `ios/GlassesHost/` bare host app and hosted tests for the Mock Device Kit: `xcodebuild test -project ios/GlassesHost/GlassesHost.xcodeproj -scheme GlassesHost -destination 'platform=iOS Simulator,name=<an iPhone>'`. The project is generated by `ruby generate_project.rb`. Boot the simulator first if it times out.
-- `sounds/` the Fajr adhan recordings.
-- `webpage/` the glance page for Meta Ray-Ban Display and its tests (`node --test`).
+## Getting started
 
-## Approved design
+### Requirements
 
-### 6 December 2026
+- Xcode 16 or newer (Swift 6), iOS 17 or newer
+- Android SDK 36 and JDK 21 (the Gradle wrapper is included). The toolkit needs Android 10 or newer.
+- Node.js 22 or newer, for the glance page tests
+- To try it on glasses: Meta glasses with the Meta AI app in Developer Mode, which needs a Meta developer account
 
-Approved by the user with the words "yes approve", answering "Do you approve the glasses design with all its recommendations?" Design: https://claude.ai/artifact/XMc7nszPPrYB4Q56Ab9qjA. Research and sources are on its "Research and sources" board (read 6 December 2026). Nothing was changed by the user, so every recommendation below stands.
+### Build and run
 
-#### Feature list as approved
+The module runs inside the phone apps, so check them out next to this repository, in folders named `android` and `ios`:
 
-**A. Glasses sound (for everyone, in the phone apps' store releases)**
-- The prayer alert the phone already makes is heard in the glasses: adhan opening (18 s) or chime, following each prayer's alert mode. Vibrate, silent notification and Off make no sound; sunrise never does.
-- Spoken prayer name after the chime. Suhoor reminder and Imsak are chimes with a spoken line, never an adhan. Iftar is the one Maghrib alert, relabelled. Where Imsak equals Fajr there is one alert at Fajr ("Suhoor has ended").
-- Android: choose which Bluetooth device is the glasses; glasses and phone, or glasses only; full adhan as an option; opt-in sound while the phone is silent. iPhone: a "Wearing my glasses" switch (optionally flipped by a Shortcuts automation) for a separate glasses sound.
-- Settings -> Glasses on the phone with a test button; works offline from the phone's saved times; notification wording that suits Meta's mirrored notifications if they ship.
+```bash
+git clone https://github.com/MuslimSalat/muslimsalat-meta-glasses.git meta-glasses
+git clone https://github.com/MuslimSalat/muslimsalat-android.git android
+git clone https://github.com/MuslimSalat/muslimsalat-ios.git ios
+```
 
-**B. Lens card and "Hey Meta" (Meta Ray-Ban Display; testers only until Meta opens publishing; left out of store builds)**
-- Connect once through the Meta AI app. Next-prayer card with countdown and "Times: ..."; Today card with five prayers, sunrise and the Qibla bearing; prayer-time card with Stop and Dismiss, Jumu'ah; Ramadan cards (day count, Suhoor, Imsak, Iftar); a "Show on glasses" button; "Hey Meta, start MuslimSalat" speaks and shows the next prayer; plain messages for folded glasses, old software and lost connection; the toolkit's analytics switched off.
+Android testers' build (the phone app's Gradle build pulls in `glasses-core` and `glasses-dat` only with `-Pglasses`):
 
-**C. Glance web page (optional)**: next prayer, countdown, today and Ramadan rows for Meta Ray-Ban Display, added by a QR code; no alerts when closed; putting it on a website is a separate step that needs the user's OK.
+```bash
+cd android
+./gradlew -Pglasses=developer :app:assembleDebug
+```
 
-**Not included:** a separate glasses store app, free-form voice questions, a Qibla pointer, any use of camera or microphones, Support or tips on the glasses.
+iPhone testers' build: the script below writes `ios/MuslimSalatGlasses.xcodeproj` from the store project, which it never changes. Set `TEAM` at the top of `ios/testers.py` to your own Apple team ID, then open the new project and run the `MuslimSalat` scheme.
 
-#### Decisions (all as recommended)
+```bash
+python3 -I meta-glasses/ios/testers.py developer
+```
 
-| # | Question | Answer |
-|---|---|---|
-| 1 | A module the iPhone and Android apps include, added by those sessions only with the user's OK | Yes |
-| 2 | Layer A (glasses sound) goes into the phone apps' normal releases | Yes |
-| 3 | Layer B built now behind a switch, testers only, left out of store builds until Meta opens publishing | Yes |
-| 4 | Build the glance web page; hosting it is later | Yes, build; publish later |
-| 5 | Default glasses sound | Adhan opening (18 s) |
-| 6 | Full adhan in the glasses on Android | Offer, off by default |
-| 7 | Spoken prayer name after the chime | On |
-| 8 | iPhone: separate glasses sound through "Wearing my glasses" and optional Shortcuts | Include the switch |
-| 9 | Android: sound on both glasses and phone, "glasses only" as a choice | Both |
-| 10 | Android: sound in the glasses while the phone is silent | Offer, off by default |
-| 11 | Lens card at prayer time without a fresh tap (the user's switch counts as the request), subject to testing and Meta's rules | Yes, testers only |
-| 12 | Imsak equal to Fajr: one alert | Yes |
-| 13 | Qibla: bearing in degrees on the Today card only | Yes |
+Both builds take a mode. `developer` works with Developer Mode in the Meta AI app (Settings, App Info, tap the version five times) and needs nothing from Meta. `release-channel` is for testers invited in Meta's Wearables Developer Center. It reads `META_APP_ID`, `CLIENT_TOKEN` and `IOS_UNIVERSAL_LINK` from `meta-app.local.properties` at the root of this repository. That file is git-ignored: never commit it.
 
-#### Still the user's
+The glance page is plain HTML and JavaScript in `webpage/`. Serve the folder with any static web server to try it in a browser.
 
-Which glasses and phones they own (not yet answered); a Meta developer account with business or identity verification and a test account (required from 9 December 2026); creating the integration for `com.muslimsalat.app`; a privacy policy page (muslimsalat.com has none yet); any store or Meta submission.
+### Run the tests
 
-#### Boards
+From the root of this repository:
 
-![Overview](docs/design/Main.png)
-![Feature list and decisions](docs/design/Features.png)
-![How an alert reaches the glasses](docs/design/Alerts.png)
-![What you hear](docs/design/Hear.png)
-![What you see on Meta Ray-Ban Display](docs/design/Display.png)
-![Optional glance page](docs/design/WebPage.png)
-![Glasses settings on the phone](docs/design/Settings.png)
-![Setup and pairing](docs/design/Setup.png)
-![Test plan](docs/design/Tests.png)
-![Research and sources](docs/design/Research.png)
+```bash
+(cd ios/MuslimSalatGlasses && swift test)                                   # GlassesCore
+(cd android && ./gradlew :glasses-core:test :glasses-dat:testDebugUnitTest) # Kotlin rules and adapter
+(cd webpage && node --test)                                                 # glance page
+```
+
+The Android adapter needs your SDK path in `android/local.properties` (`sdk.dir=...`) or `ANDROID_HOME`. The iOS adapter and the Mock Device Kit tests run on a simulator:
+
+```bash
+(cd ios/MuslimSalatGlassesDAT && xcodebuild test -scheme MuslimSalatGlassesDAT -destination 'platform=iOS Simulator,name=<an iPhone>')
+xcodebuild test -project ios/GlassesHost/GlassesHost.xcodeproj -scheme GlassesHost -destination 'platform=iOS Simulator,name=<an iPhone>'
+```
+
+Boot the simulator first if the second one times out. `GlassesHost` is a bare app that hosts the Mock Device Kit tests. Its project is generated by `ruby generate_project.rb` (needs the `xcodeproj` gem).
+
+## Project structure
+
+```
+ios/MuslimSalatGlasses/     GlassesCore: Swift rules and lens-card model, no dependencies (with tests)
+ios/MuslimSalatGlassesDAT/  GlassesDAT: the Meta adapter for iOS (display, voice launch, coordinator)
+ios/GlassesHost/            Bare host app for the Mock Device Kit tests
+ios/PhoneApp/               The iPhone app's side; ios/testers.py writes the testers' project
+android/glasses-core/       The same rules in Kotlin, no Android dependency (with tests)
+android/glasses-dat/        The Meta adapter for Android
+android/phone-app/          The Android app's side (manifest and settings screen), used with -Pglasses
+webpage/                    Glance page for Meta Ray-Ban Display (with tests)
+sounds/                     Fajr adhan recordings
+design/                     Sources for the design boards in docs/design
+docs/submission/            Notes on Meta's developer center and testers' builds
+```
+
+## How it works
+
+The phone app keeps doing the work: it fetches and caches the times from the [MuslimSalat](https://muslimsalat.com) API and schedules the alerts. It hands its saved times and alert settings to the module, and talks only to `GlassesCoordinator`, never to Meta's toolkit directly.
+
+- **Core and adapter.** `GlassesCore` (Swift) and `glasses-core` (Kotlin) decide what to show and say, and turn the times into lens cards as plain data. They follow the same rules and have matching tests. `GlassesDAT` and `glasses-dat` render those cards with Meta's Wearables Device Access Toolkit 1.1.0 (Display and Voice Invocations).
+- **The lens** is 600 x 600 and black is see-through. Each send replaces the whole card, the lens dims after 20 s and sleeps at 25 s, and the wearer has to start the display session on the glasses.
+- **Sound.** The toolkit can't play audio, so the adhan reaches the glasses as ordinary Bluetooth audio from the phone.
+- **Meta app ID and client token.** Android reads them from the `com.meta.wearable.mwdat.APPLICATION_ID` and `CLIENT_TOKEN` meta-data, iOS from the `MWDAT` keys in Info.plist. Both are `0` in Developer Mode. Real values come from Meta's Wearables Developer Center and stay in `meta-app.local.properties`. The toolkit's analytics are switched off.
+- **Local mosque first.** Don't send a `method` or `asr` value unless the user picked one. Without them, the API uses the local mosque's own timetable, and the cards show its name ("Times: Regent's Park Mosque").
+- **Times are local to the place**, not the phone's time zone.
+- **The API key** in `webpage/config.js` identifies the glance page. It isn't a secret. If you publish your own build, please ask for your own key at info@muslimsalat.com.
+- **API quirks** (handled in `webpage/core.js` and `webpage/app.js`): dates come unpadded (`2026-12-6`), times look like `6:05 am`, and an unknown place returns HTTP 200 with `status_valid: 0`. A page on another origin can't send the `X-API-Key` header, so it falls back to `?key=`.
+
+The glance page is hosted at [muslimsalat.com/glasses](https://muslimsalat.com/glasses/). It can't alert anyone: nothing runs once it's closed.
+
+## Contributing
+
+Contributions are welcome: bug reports, fixes and new features.
+
+1. Open an issue first for anything bigger than a small fix, so we can agree on the approach.
+2. Keep pull requests focused on one change.
+3. A rule change goes into both `GlassesCore` and `glasses-core` (and `webpage/core.js` if the page uses it), with tests on both sides.
+4. Run the tests above before you push.
+
+Keep Meta's toolkit out of anything a store build compiles. It belongs in the adapters and the phone-app folders only.
+
+## Design
+
+The original design boards are in [`docs/design`](docs/design). To regenerate them, run `python3 -B design/render.py docs/design` (needs Google Chrome).
+
+<details>
+<summary>Show the design boards</summary>
+
+| | |
+|:-:|:-:|
+| Overview<br><img src="docs/design/Main.png" width="380"> | Features<br><img src="docs/design/Features.png" width="380"> |
+| How an alert reaches the glasses<br><img src="docs/design/Alerts.png" width="380"> | What you hear<br><img src="docs/design/Hear.png" width="380"> |
+| What you see on Meta Ray-Ban Display<br><img src="docs/design/Display.png" width="380"> | Glance web page<br><img src="docs/design/WebPage.png" width="380"> |
+| Glasses settings on the phone<br><img src="docs/design/Settings.png" width="380"> | Setup and pairing<br><img src="docs/design/Setup.png" width="380"> |
+| Test plan<br><img src="docs/design/Tests.png" width="380"> | Research and sources<br><img src="docs/design/Research.png" width="380"> |
+
+</details>
+
+## MuslimSalat apps
+
+[Android](https://github.com/MuslimSalat/muslimsalat-android) · [iPhone and iPad](https://github.com/MuslimSalat/muslimsalat-ios) · [Apple Watch](https://github.com/MuslimSalat/muslimsalat-apple-watch) · [Wear OS](https://github.com/MuslimSalat/muslimsalat-wear-os) · [Mac](https://github.com/MuslimSalat/muslimsalat-macos) · [Windows](https://github.com/MuslimSalat/muslimsalat-windows) · [ChromeOS](https://github.com/MuslimSalat/muslimsalat-chromeos) · [Vision Pro](https://github.com/MuslimSalat/muslimsalat-vision-pro) · [Meta Quest](https://github.com/MuslimSalat/muslimsalat-quest) · **Meta glasses** · [WordPress](https://github.com/MuslimSalat/muslimsalat-wordpress)
+
+## License
+
+The code is licensed under [Apache 2.0](LICENSE). The adhan recordings in `sounds/` and `design/assets/` aren't covered by the Apache license.
+
+The MuslimSalat name and logo aren't covered by the license either. Please use a different name for your own builds.
